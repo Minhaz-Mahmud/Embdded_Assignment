@@ -1,0 +1,107 @@
+# YOLO Version - Installation & Setup Guide
+
+## Quick Setup (One Command)
+
+```bash
+# Install everything and download YOLO model
+sudo apt update && sudo apt install -y build-essential cmake pkg-config libopencv-dev python3-pip && pip3 install opencv-python numpy posix_ipc --break-system-packages && wget https://raw.githubusercontent.com/AlexeyAB/darknet/master/cfg/yolov4.cfg && wget https://github.com/AlexeyAB/darknet/releases/download/darknet_yolo_v3_optimal/yolov4.weights && make -f Makefile_YOLO
+```
+
+## Step-by-Step Installation
+
+### 1. Install Dependencies
+```bash
+sudo apt update
+sudo apt install -y build-essential cmake pkg-config libopencv-dev python3-pip
+pip3 install opencv-python numpy posix_ipc --break-system-packages
+```
+
+### 2. Download YOLO Model Files
+```bash
+# Download YOLOv4 configuration file (~10KB)
+wget https://raw.githubusercontent.com/AlexeyAB/darknet/master/cfg/yolov4.cfg
+
+# Download YOLOv4 weights file (~250MB - this will take a few minutes)
+wget https://github.com/AlexeyAB/darknet/releases/download/darknet_yolo_v3_optimal/yolov4.weights
+```
+
+Or use the Makefile:
+```bash
+make -f Makefile_YOLO download-yolo
+```
+
+### 3. Build the Program
+```bash
+# Replace the old Makefile
+cp Makefile_YOLO Makefile
+
+# Build YOLO version
+make
+```
+
+### 4. Run the System
+
+**Terminal 1 (C++ with YOLO):**
+```bash
+./person_detector_yolo video.mp4 yolov4.cfg yolov4.weights
+```
+
+**Terminal 2 (Python):**
+```bash
+python3 box_drawer_sync.py video.mp4
+```
+
+## File Sizes
+
+- `yolov4.cfg` - ~10 KB (configuration)
+- `yolov4.weights` - ~245 MB (pre-trained weights)
+
+## Differences from MobileNet
+
+| Feature | YOLO | MobileNet SSD |
+|---------|------|---------------|
+| Model Size | 245 MB | 23 MB |
+| Speed | Slower | Faster |
+| Accuracy | Better | Good |
+| Input Size | 416x416 | 300x300 |
+| Framework | Darknet | Caffe |
+
+## Troubleshooting
+
+**Download too slow?**
+Try alternative mirrors or download manually from:
+https://github.com/AlexeyAB/darknet/releases
+
+**Out of memory?**
+YOLO requires more RAM. Try reducing video resolution or use MobileNet instead.
+
+**Compilation errors?**
+Ensure OpenCV is installed with DNN module:
+```bash
+pkg-config --modversion opencv4
+```
+
+## Commands Summary
+
+```bash
+# Build
+make
+
+# Run C++
+./person_detector_yolo video.mp4 yolov4.cfg yolov4.weights
+
+# Run Python
+python3 box_drawer_sync.py video.mp4
+```
+
+## Model Information
+
+**YOLOv4:**
+- Author: Alexey Bochkovskiy
+- Paper: "YOLOv4: Optimal Speed and Accuracy of Object Detection"
+- Classes: 80 COCO classes
+- Person class: 0 (first class)
+- Trained on: COCO dataset
+
+**Confidence Threshold:** 50% (0.5)
+**NMS Threshold:** 40% (0.4)
